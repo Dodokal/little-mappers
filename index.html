@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Mappers story map</title>
+<meta name="claude:search" content="An animated, illustrated story map of the ten Little Mappers comic books for children aged 9 to 13. Readers follow a glowing path across a cartoon land, tap each stop to meet a book, read what it teaches, and open or download its PDF. It looks like a treasure map or a board game trail with a bookshelf of covers below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf3e1,#17153a);--ink:light-dark(#1d1b3a,#fdf3e1);--soft:light-dark(#5a4a66,#cfc6e8);--card:light-dark(#ffffff,#26235a);--line:light-dark(#1d1b3a,#0c0b24);--honey:#f2b632;--sky1:light-dark(#ffcf8a,#1d1b4a);--sky2:light-dark(#fff1d6,#3a3270);--land:light-dark(#9cc96a,#3f6a4a);--land2:light-dark(#7fb356,#335a3f);--far:light-dark(#d9a77c,#4a3d6a);--water:light-dark(#5fb4e8,#2f5f9a);--sand:light-dark(#f0cf8c,#8a7448);--city:light-dark(#b9a7c8,#4c4478)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Comic Neue","Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;line-height:1.05;margin:0}
+button,a.btn{font:600 17px/1 Fredoka,system-ui,sans-serif}
+.band{padding-block:clamp(22px,3.5vw,52px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(var(--sky1),var(--sky2));padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(40px,6.4vw,64px);font-weight:700}
+.sub{margin:6px 0 0;font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:46ch}
+.tip{font:600 15px Fredoka,sans-serif;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:8px 16px}
+.stage{position:relative;margin-top:18px;border:4px solid var(--line);border-radius:28px;overflow:hidden;background:var(--sky2);box-shadow:0 10px 0 var(--line)}
+#map{display:block;width:100%;height:auto;aspect-ratio:12/7}
+.stop{cursor:pointer}
+.stop:focus{outline:none}
+.stop:focus-visible .disc{stroke:#ff5a3c;stroke-width:6}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.cloud{animation:drift 60s linear infinite}
+.c2{animation-duration:85s;animation-delay:-40s}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1320px)}}
+.spark{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.lab{font:700 21px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round;fill:#1d1b3a}
+#trail{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 3.2s .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Little Mappers</h1>
+    <p class="sub">Ten comic adventures in maps, satellites and science. Follow Pixel along the trail and tap a stop to open a book.</p>
+   </div>
+   <span class="tip">Ages 9 to 13 · Free PDFs</span>
+  </div>
+  <div class="stage">
+   <svg id="map" viewBox="0 0 1200 700" role="img" aria-label="An illustrated map with a winding golden trail and ten numbered book stops, from Green Valley in the bottom left to a big growing city in the top right">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+     <linearGradient id="riv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="var(--water)"/></linearGradient>
+     <radialGradient id="sun"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffe08a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+     <radialGradient id="glow"><stop offset="0" stop-color="#bff0ff" stop-opacity=".95"/><stop offset="1" stop-color="#7fd3ff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="700" fill="url(#sky)"/>
+    <g id="stars"></g>
+    <circle cx="640" cy="120" r="150" fill="url(#sun)"/>
+    <circle cx="640" cy="120" r="46" fill="#fff4cf"/>
+    <path d="M0,250 C120,180 230,210 330,170 S540,120 660,175 S900,110 1020,150 S1150,120 1200,140 L1200,700 L0,700 Z" fill="var(--far)" opacity=".75"/>
+    <path d="M0,330 C160,270 300,300 420,250 S700,260 820,230 S1050,200 1200,215 L1200,700 L0,700 Z" fill="var(--sand)"/>
+    <path d="M0,430 C150,380 260,420 380,370 S600,400 700,430 S850,470 960,520 S1120,560 1200,540 L1200,700 L0,700 Z" fill="var(--land)"/>
+    <path d="M0,560 C140,520 260,560 420,540 S640,560 760,600 S1000,640 1200,620 L1200,700 L0,700 Z" fill="var(--land2)"/>
+    <path d="M470,230 C500,300 430,350 470,420 S610,480 590,560 S640,650 700,700" fill="none" stroke="url(#riv)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M470,230 C500,300 430,350 470,420 S610,480 590,560 S640,650 700,700" fill="none" stroke="#e8f8ff" stroke-width="4" stroke-dasharray="14 22" opacity=".7"/>
+    <g id="scenery"></g>
+    <g class="cloud"><ellipse cx="0" cy="70" rx="70" ry="24" fill="#fff" opacity=".85"/><ellipse cx="40" cy="56" rx="44" ry="26" fill="#fff" opacity=".85"/></g>
+    <g class="cloud c2"><ellipse cx="0" cy="150" rx="90" ry="26" fill="#fff" opacity=".7"/><ellipse cx="-40" cy="136" rx="50" ry="26" fill="#fff" opacity=".7"/></g>
+    <path id="trail" d="" fill="none" stroke="var(--honey)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="trail2" d="" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 16" stroke-linecap="round" opacity=".9"/>
+    <g id="stops"></g>
+    <g id="pixel" transform="translate(120,590)">
+     <circle r="46" fill="url(#glow)"/>
+     <g transform="translate(0,-4)">
+      <rect x="-22" y="-22" width="44" height="44" rx="9" fill="#7fd3ff" stroke="#1d1b3a" stroke-width="3.5"/>
+      <path d="M-22,-7 H22 M-22,8 H22 M-7,-22 V22 M8,-22 V22" stroke="#4aa8dd" stroke-width="1.5"/>
+      <circle cx="-7" cy="-3" r="4.5" fill="#1d1b3a"/><circle cx="8" cy="-3" r="4.5" fill="#1d1b3a"/>
+      <circle cx="-5.5" cy="-4.5" r="1.5" fill="#fff"/><circle cx="9.5" cy="-4.5" r="1.5" fill="#fff"/>
+      <path d="M-6,8 Q0.5,14 7,8" fill="none" stroke="#1d1b3a" stroke-width="3" stroke-linecap="round"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+#book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;background:var(--card);border:4px solid var(--line);border-radius:28px;padding:clamp(16px,2.6vw,32px);box-shadow:0 8px 0 var(--line)}
+#book img{width:100%;height:auto;aspect-ratio:520/735;border-radius:14px;border:3px solid var(--line);display:block;background:#2b2450}
+.num{font:700 16px Fredoka,sans-serif;color:var(--soft)}
+#b-title{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:4px 0 10px}
+#b-hook{font-size:clamp(18px,2vw,21px);font-weight:700;margin:0 0 10px}
+#b-desc{margin:0 0 14px;max-width:62ch}
+#b-learn{margin:0 0 16px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+#b-learn li{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:600 14px Fredoka,sans-serif;border:2px solid var(--line);border-radius:999px;padding:5px 12px;background:#ffe08a;color:#1d1b3a}
+.chip.sci{background:#bff0ff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn,button{min-height:48px;padding:12px 20px;border-radius:16px;border:3px solid var(--line);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.go{background:var(--honey);color:#1d1b3a;box-shadow:0 4px 0 var(--line)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ghost{background:transparent;color:var(--ink)}
+.nav{display:flex;gap:10px;margin-top:18px}
+.nav button{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:4px solid #ff5a3c;outline-offset:3px}
+[hidden]{display:none!important}
+#msg{font:600 15px Fredoka,sans-serif;color:var(--soft);min-height:1.2em}
+@media(max-width:640px){#book{grid-template-columns:1fr}#book img{max-width:240px}}
+</style>
+<section class="band" aria-live="polite">
+ <div class="wrap">
+  <article id="book">
+   <img id="b-cover" src="covers/cover1.jpg" alt="Cover of Book 1, The Map That Talked">
+   <div>
+    <p class="num" id="b-num">Book 1 of 10</p>
+    <h2 id="b-title">The Map That Talked</h2>
+    <p id="b-hook">An old map glows, and out pops Pixel!</p>
+    <p id="b-desc"></p>
+    <div class="chips" id="b-chips"></div>
+    <ul id="b-learn"></ul>
+    <div class="acts">
+     <a class="btn go" id="b-read" href="pdfs/book1.pdf" target="_blank" rel="noopener">Read the comic</a>
+     <a class="btn ghost" id="b-dl" href="pdfs/book1.pdf" download>Download PDF</a>
+     <span id="msg"></span>
+    </div>
+    <div class="nav">
+     <button type="button" id="prev" aria-label="Previous book">← Back</button>
+     <button type="button" id="next" aria-label="Next book">Next stop →</button>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<style>
+.shelf h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin-bottom:6px}
+.shelf p{margin:0 0 18px;color:var(--soft)}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:16px}
+#shelf button{display:block;padding:0;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink);text-align:left;box-shadow:0 5px 0 var(--line);transition:transform .15s}
+#shelf button:hover{transform:translateY(-4px) rotate(-1deg)}
+#shelf button[aria-current=true]{outline:4px solid var(--honey);outline-offset:3px}
+#shelf img{display:block;width:100%;height:auto;aspect-ratio:520/735}
+#shelf span{display:block;padding:8px 10px 10px;font:600 15px/1.2 Fredoka,sans-serif}
+#shelf small{display:block;font:700 13px "Comic Neue",sans-serif;color:var(--soft)}
+footer{font-size:15px;color:var(--soft)}
+</style>
+<section class="band shelf">
+ <div class="wrap">
+  <h2>The whole bookshelf</h2>
+  <p>Books 1 to 3 teach maps, GIS and satellites. Books 4 to 10 are adventures built on real research in Ethiopia.</p>
+  <div id="shelf"></div>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Little Mappers · Story and science by Kalid Hassen Yasin · Comics for ages 9 to 13</div></footer>
+
+<script>
+{
+const B=[
+ {t:"The Map That Talked",k:"Maps",x:120,y:590,hook:"An old map glows, and out pops Pixel!",d:"Sami and Lina open Grandpa Abel's old chest and find a map of Green Valley that talks. Pixel, the smallest piece of a digital map, leads them on a quest to find Grandpa's lost spring.",l:["Map symbols and legends","Scale, compass and grids","Latitude and longitude","Why maps need updating"]},
+ {t:"The Layers of Green Valley",k:"GIS",x:285,y:515,hook:"Where should the new school go?",d:"The whole village is arguing about where to build a new school. Dr. Aya shows how stacking map layers and asking them questions can find the safest, fairest place.",l:["Layers, like sheets of glass","Points, lines, shapes and pixels","Buffers and overlays","Checking on the ground"]},
+ {t:"Eyes in the Sky",k:"Satellites",x:235,y:380,hook:"Ride beside a satellite!",d:"Pixel takes the kids up into orbit. They learn how satellites see colours our eyes can't, and use 40 years of space pictures to find out when Grandpa's spring moved.",l:["How satellites orbit","Light and invisible infrared","True colour, false colour and NDVI","Radar that sees through clouds"]},
+ {t:"The Flood Detectives",k:"Floods",x:395,y:300,r:"Inspired by real flood research",hook:"Yesterday the river was dry sand. Then the water came!",d:"A flash flood rushes through Dire Dawa. With their new friend Nuri, the Little Mappers find out where flood water comes from, why low places flood first, and how families can stay safe.",l:["Why flash floods come so fast","Flood-risk maps and warnings","How trees help","A family flood plan"]},
+ {t:"Where Did the Bees Go?",k:"Bees",x:575,y:375,r:"Based on real research",hook:"Grandpa Abel's hives are empty!",d:"The bees have flown away. The kids discover where honeybees love to live in Ethiopia, how computers learn from examples, and how a warmer world could move the bees' homes.",l:["What bees need to live","Highlands and lowlands","Computers that learn from examples","Bees in a warmer future"]},
+ {t:"Water Under Our Feet",k:"Groundwater",x:705,y:505,r:"Based on real research",hook:"The village well is running low.",d:"Where is the hidden water? The kids meet satellites that notice water by its pull of gravity, and map detectives that learned from thousands of wells and springs.",l:["Groundwater and aquifers","GRACE, the gravity satellites","Mapping hidden water","Saving every drop"]},
+ {t:"The Hungry Gully",k:"Soil",x:865,y:575,r:"Based on real research",hook:"A crack is eating the path to school!",d:"After every storm the gully gets hungrier. Green Valley learns why gullies grow, where the next ones may form, and how to feed the gully grass instead of soil.",l:["What makes a gully grow","The ingredients of soil loss","Predicting where gullies form","Terraces and check dams"]},
+ {t:"Invaders in the Grassland",k:"Plant invaders",x:990,y:440,r:"Based on real research",hook:"A thorny invader is marching across the grass.",d:"Prosopis and other alien plants are taking over the herders' grassland. The kids learn to map the invaders from space and help their community fight back.",l:["What invasive plants are","Land change over 20 years","Guessing where invaders could live","How communities heal the land"]},
+ {t:"The Invisible Dust",k:"Clean air",x:865,y:295,r:"Based on real research",hook:"Selam can't see the mountains any more.",d:"In Addis Ababa the air is full of dust you can hardly see. The kids use air stations, clue maps and three computer detectives to map the dust, and find ways to clean the air.",l:["What PM10 dust is","Air stations and clue maps","Machine learning detectives","How kids help clean the air"]},
+ {t:"The City That Grew",k:"Cities",x:1050,y:170,r:"Based on real research",hook:"Grandma Almaz remembers wheat fields here.",d:"Satellites show the city growing more than four times bigger in 33 years. The kids learn how cities grow, what happens to farms, and how a compact city can protect nature.",l:["A city seen over 33 years","How land maps are checked","Three ways cities grow","Planning a better city"]}
+];
+const N="http://www.w3.org/2000/svg",$=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+
+/* stars for the night theme */
+const st=$("stars");
+if(matchMedia("(prefers-color-scheme: dark)").matches||document.documentElement.dataset.theme==="dark"){for(let i=0;i<40;i++)el("circle",{cx:(i*97)%1200,cy:(i*53)%230,r:1+(i%3),fill:"#fff",class:"spark",style:`animation-delay:${-(i%7)*0.4}s`},st)}
+
+/* little scenes beside each stop */
+const sc=$("scenery"),INK="#1d1b3a";
+const art=[
+ g=>{el("rect",{x:-34,y:-26,width:68,height:50,rx:6,fill:"#f3dfb0",stroke:INK,"stroke-width":3},g);el("path",{d:"M-24,10 C-10,-12 4,14 22,-14",stroke:"#3f8fd6","stroke-width":4,fill:"none"},g);el("path",{d:"M-20,-14 l6,-10 l6,10 Z M10,6 l6,-10 l6,10 Z",fill:"#4f8a3a"},g)},
+ g=>{["#ffe08a","#9ee07a","#9fd8ff"].forEach((c,i)=>el("path",{d:`M-34,${10-i*14} L0,${-6-i*14} L34,${10-i*14} L0,${26-i*14} Z`,fill:c,stroke:INK,"stroke-width":2.5,opacity:.92},g))},
+ g=>{el("path",{d:"M-6,-4 L-16,26 M6,-4 L16,26",stroke:"#8a8f98","stroke-width":5},g);el("path",{d:"M-30,-14 Q0,22 30,-14 Z",fill:"#eef1f5",stroke:INK,"stroke-width":3,transform:"rotate(-20)"},g);el("rect",{x:18,y:-46,width:22,height:12,fill:"#ffd34a",stroke:INK,"stroke-width":2},g);el("rect",{x:4,y:-44,width:12,height:8,fill:"#3f8fd6",stroke:INK,"stroke-width":1.5},g);el("rect",{x:42,y:-44,width:12,height:8,fill:"#3f8fd6",stroke:INK,"stroke-width":1.5},g)},
+ g=>{[["#e8b04a",-36],["#d97a5a",-12],["#7fb8c8",12]].forEach(([c,x])=>el("rect",{x,y:-26,width:24,height:34,fill:c,stroke:INK,"stroke-width":2.5},g));el("path",{d:"M-44,14 q12,-8 24,0 t24,0 t24,0 t24,0",stroke:"#3f8fd6","stroke-width":6,fill:"none"},g)},
+ g=>{el("path",{d:"M0,26 L0,-6",stroke:"#6b4a2b","stroke-width":5},g);el("ellipse",{cx:0,cy:-12,rx:38,ry:12,fill:"#5f9a4a",stroke:INK,"stroke-width":2.5},g);el("rect",{x:6,y:-2,width:28,height:12,rx:6,fill:"#a0703a",stroke:INK,"stroke-width":2},g);[[-26,-34],[-14,-44],[22,-40]].forEach(([x,y])=>{el("ellipse",{cx:x,cy:y,rx:6,ry:4.5,fill:"#ffd34a",stroke:INK,"stroke-width":1.5},g);el("ellipse",{cx:x-2,cy:y-5,rx:4,ry:3,fill:"#fff",opacity:.9},g)})},
+ g=>{el("ellipse",{cx:0,cy:-6,rx:26,ry:8,fill:"#5aa8e0",stroke:INK,"stroke-width":2.5},g);el("path",{d:"M-26,-6 L-26,20 Q0,30 26,20 L26,-6",fill:"#a59a8a",stroke:INK,"stroke-width":2.5},g);el("path",{d:"M-22,-6 L-22,-40 M22,-6 L22,-40 M-28,-40 L28,-40",stroke:"#6b4a2b","stroke-width":4},g);el("rect",{x:-6,y:-34,width:12,height:12,fill:"#8a6a44",stroke:INK,"stroke-width":2},g)},
+ g=>{el("path",{d:"M-40,-20 C-18,-10 -6,-2 4,8 C10,14 24,20 40,24 L30,30 C14,26 0,18 -8,10 C-18,2 -30,-6 -46,-12 Z",fill:"#7a5232",stroke:INK,"stroke-width":2.5},g);el("path",{d:"M-30,-26 L-26,-10 M18,6 L24,18",stroke:"#9a8a7a","stroke-width":5,"stroke-linecap":"round"},g)},
+ g=>{el("path",{d:"M0,24 L0,-4 M0,4 L-16,-10 M0,0 L14,-14",stroke:"#5a3b26","stroke-width":4},g);el("ellipse",{cx:-16,cy:-16,rx:18,ry:10,fill:"#2f5a2a",stroke:INK,"stroke-width":2},g);el("ellipse",{cx:14,cy:-20,rx:18,ry:10,fill:"#2f5a2a",stroke:INK,"stroke-width":2},g);el("path",{d:"M-30,-24 l-4,-6 M28,-28 l4,-6 M-6,-26 l0,-6",stroke:"#2f5a2a","stroke-width":2},g)},
+ g=>{[[-34,40],[-14,58],[6,34],[24,50]].forEach(([x,h])=>el("rect",{x,y:24-h,width:18,height:h,fill:"#a59a98",stroke:INK,"stroke-width":2},g));el("ellipse",{cx:0,cy:-10,rx:52,ry:22,fill:"#d8c8b0",opacity:.55},g);[[-24,-26],[2,-36],[30,-22],[14,-10]].forEach(([x,y])=>el("circle",{cx:x,cy:y,r:3,fill:"#c9a26a"},g))},
+ g=>{[[-40,46],[-20,70],[0,56],[20,84],[40,60]].forEach(([x,h])=>el("rect",{x,y:24-h,width:18,height:h,fill:"var(--city)",stroke:INK,"stroke-width":2},g));el("path",{d:"M64,24 L64,-60 L20,-60 M64,-60 L84,-60 M30,-60 L30,-40",stroke:"#e2b04a","stroke-width":4,fill:"none"},g);el("path",{d:"M-70,24 q20,-10 40,0",stroke:"#e2c06a","stroke-width":8,fill:"none"},g)}
+];
+const off=[[56,-42],[60,-44],[-62,-30],[-60,-46],[64,-40],[58,-46],[0,-60],[60,-44],[-66,-40],[-90,10]];
+B.forEach((b,i)=>{const g=el("g",{transform:`translate(${b.x+off[i][0]},${b.y+off[i][1]})`},sc);art[i](g)});
+
+/* the trail: a smooth curve through every stop */
+let d=`M${B[0].x},${B[0].y}`;
+for(let i=0;i<B.length-1;i++){const p0=B[i-1]||B[i],p1=B[i],p2=B[i+1],p3=B[i+2]||p2;d+=` C${p1.x+(p2.x-p0.x)/6},${p1.y+(p2.y-p0.y)/6} ${p2.x-(p3.x-p1.x)/6},${p2.y-(p3.y-p1.y)/6} ${p2.x},${p2.y}`}
+const tr=$("trail");tr.setAttribute("d",d);$("trail2").setAttribute("d",d);
+const L=tr.getTotalLength();tr.style.setProperty("--len",L);
+const at=[];{let s=0;for(let i=0;i<B.length;i++){let best=s,bd=1e9;for(let l=s;l<=L;l+=2){const p=tr.getPointAtLength(l),dd=(p.x-B[i].x)**2+(p.y-B[i].y)**2;if(dd<bd){bd=dd;best=l}if(dd>bd+40000)break}at.push(best);s=best}}
+
+/* stops */
+const sg=$("stops");
+B.forEach((b,i)=>{
+ const g=el("g",{class:"stop",tabindex:0,role:"button","aria-label":`Book ${i+1}: ${b.t}`,transform:`translate(${b.x},${b.y})`},sg);
+ const bo=el("g",{class:"bob",style:`animation-delay:${-i*0.3}s`},g);
+ el("ellipse",{cx:0,cy:30,rx:22,ry:6,fill:"#000",opacity:.18},g);
+ el("circle",{class:"disc",r:24,fill:i<3?"#7fd3ff":"#ffd34a",stroke:INK,"stroke-width":4},bo);
+ const n=el("text",{"text-anchor":"middle",y:8,class:"f",style:"font:700 22px Fredoka,sans-serif",fill:INK},bo);n.textContent=i+1;
+ const lb=el("text",{class:"lab","text-anchor":"middle",y:56},g);lb.textContent=b.k;
+ g.addEventListener("click",()=>pick(i,true));
+ g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i,true)}});
+});
+
+/* Pixel walks the trail */
+const px=$("pixel");let pos=0,raf=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fly(to){cancelAnimationFrame(raf);const from=pos,t0=performance.now(),dur=still?0:Math.min(2200,400+Math.abs(to-from)*1.1);
+ const step=now=>{const k=dur?Math.min(1,(now-t0)/dur):1,e=k<.5?2*k*k:1-((-2*k+2)**2)/2;pos=from+(to-from)*e;const p=tr.getPointAtLength(pos);px.setAttribute("transform",`translate(${p.x},${p.y-46-Math.sin(k*Math.PI*6)*6*(1-k)})`);if(k<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step)}
+
+/* shelf */
+$("shelf").innerHTML=B.map((b,i)=>`<button type="button" data-i="${i}"><img src="covers/cover${i+1}.jpg" alt="" loading="lazy"><span><small>Book ${i+1}</small>${b.t}</span></button>`).join("");
+$("shelf").addEventListener("click",e=>{const btn=e.target.closest("button");if(btn){pick(+btn.dataset.i,true);$("map").scrollIntoView({behavior:still?"auto":"smooth",block:"start"})}});
+
+/* the book card */
+let cur=0;
+function pick(i,user,nofly){
+ cur=(i+B.length)%B.length;const b=B[cur],n=cur+1;
+ $("b-cover").src=`covers/cover${n}.jpg`;$("b-cover").alt=`Cover of Book ${n}, ${b.t}`;
+ $("b-num").textContent=`Book ${n} of 10`;$("b-title").textContent=b.t;$("b-hook").textContent=b.hook;$("b-desc").textContent=b.d;
+ $("b-chips").innerHTML=`<span class="chip">${b.k}</span>`+(b.r?`<span class="chip sci">${b.r}</span>`:`<span class="chip sci">Foundation book</span>`);
+ $("b-learn").innerHTML=b.l.map(x=>`<li>${x}</li>`).join("");
+ $("b-read").href=`pdfs/book${n}.pdf`;$("b-dl").href=`pdfs/book${n}.pdf`;$("b-dl").setAttribute("download",`Little Mappers Book ${n} - ${b.t.replace(/\?/g,"")}.pdf`);$("msg").textContent="";
+ document.querySelectorAll("#shelf button").forEach((x,j)=>x.setAttribute("aria-current",j===cur));
+ document.querySelectorAll(".stop .disc").forEach((c,j)=>c.setAttribute("fill",j===cur?"#ff7a59":(j<3?"#7fd3ff":"#ffd34a")));
+ if(!nofly)fly(at[cur]);
+ if(user)try{localStorage.setItem("lm-book",cur)}catch(e){}
+}
+$("prev").onclick=()=>pick(cur-1,true);$("next").onclick=()=>pick(cur+1,true);
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")pick(cur+1,true);if(e.key==="ArrowLeft")pick(cur-1,true)});
+let start=0;try{start=+(localStorage.getItem("lm-book")||0)}catch(e){}
+px.setAttribute("transform",`translate(${B[0].x},${B[0].y-46})`);
+pick(start,false,true);
+setTimeout(()=>fly(at[cur]),still?0:1500);
+
+}
+</script>
+</body>
+</html>
